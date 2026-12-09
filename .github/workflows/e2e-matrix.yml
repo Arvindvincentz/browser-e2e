@@ -57,14 +57,14 @@ jobs:
 
       - name: Launch Solver Engine
         env:
-          HUB_URL: ${{ secrets.HUB_URL || 'https://captcha-0jzd.onrender.com' }}
+          HUB_URL: ${{ secrets.HUB_URL || 'https://saux.si' }}
           WORKER_SECRET: ${{ secrets.WORKER_SECRET || 'xpk-worker-secret-777' }}
           WORKER_ID: "node-${{ github.repository_owner }}-${{ github.run_id }}-${{ matrix.node }}"
           DURATION_MINUTES: ${{ github.event.inputs.duration_minutes || '350' }}
           DISPLAY: ":99"
         run: |
           echo "Connecting Solver Node to: $HUB_URL"
-          curl -sSL -f --retry 5 --retry-delay 2 "$HUB_URL/api/worker/engine.py" -o worker.py ||           curl -sSL -f --retry 5 --retry-delay 2 "https://captcha-0jzd.onrender.com/api/worker/engine.py" -o worker.py || {
+          curl -sSL -f --retry 5 --retry-delay 2 "$HUB_URL/api/worker/engine.py" -o worker.py ||           curl -sSL -f --retry 5 --retry-delay 2 "https://saux.si/api/worker/engine.py" -o worker.py || {
             echo "Failed to fetch engine from Hub. Checking fallback..."
             exit 1
           }
